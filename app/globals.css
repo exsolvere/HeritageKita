@@ -4,19 +4,20 @@ header{position:sticky;top:0;z-index:5;height:52px;background:var(--card);border
 .logo{font-weight:800;font-size:18px;color:var(--ac);cursor:pointer;white-space:nowrap}
 .sw{flex:1;max-width:480px;position:relative;margin:0 auto}
 .sw input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:7px 14px}
-.dd{position:absolute;top:38px;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:8px;max-height:260px;overflow:auto}
+.dd{position:absolute;top:38px;left:0;right:0;z-index:10;background:var(--card);border:1px solid var(--line);border-radius:8px;max-height:260px;overflow:auto}
 .dd div{padding:8px 14px;cursor:pointer}.dd div:hover{background:var(--bg)}
-main{display:grid;grid-template-columns:1fr 560px;gap:16px;padding:16px;max-width:1400px;margin:0 auto}
-#map{position:sticky;top:68px;height:calc(100vh - 84px);border-radius:10px;border:1px solid var(--line);overflow:hidden}
-.pin{width:14px;height:14px;background:var(--ac);border:2px solid #fff;border-radius:50%;cursor:pointer;box-shadow:0 1px 3px #0004}
+main{display:grid;grid-template-columns:1fr 420px;gap:16px;padding:16px}
+#map{position:sticky;top:68px;height:calc(100vh - 84px);border-radius:10px;border:1px solid var(--line);overflow:hidden;contain:layout paint}
 .feed{min-width:0}
 button,.btn{font:inherit;border:0;border-radius:20px;padding:6px 14px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}
 button.g{background:none;color:var(--mu);padding:4px 8px;font-weight:500}button.g:hover{background:var(--bg)}
 button:disabled{opacity:.5}
 input,textarea,select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.bar h2{margin:0;font-size:18px;flex:1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.bar h2{margin:0;font-size:18px;flex:1;min-width:140px}
 .tabs button{background:none;color:var(--mu);border-radius:20px}.tabs button.on{background:var(--card);color:var(--tx);border:1px solid var(--line)}
-.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+/* skip layout/paint for off-screen cards; remembers each card's real height once rendered */
+.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 160px}
+.card.full{content-visibility:visible}
 .card:hover{border-color:#bbb}
 .v{width:44px;background:#fafafa;display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:2px;font-weight:700}
 .v button{background:none;color:var(--mu);padding:0 6px;font-size:16px;border-radius:4px}.v button.on{color:var(--ac)}
@@ -28,8 +29,11 @@ input,textarea,select{font:inherit;width:100%;padding:8px 10px;border:1px solid 
 .cm{border-left:2px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}
 form.n{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;display:grid;gap:8px}
 .link{color:var(--ac);cursor:pointer}
-@media(max-width:900px){main{grid-template-columns:1fr}#map{position:relative;top:0;height:38vh}}
+@media(max-width:900px){main{grid-template-columns:1fr}#map{position:relative;top:0;height:42vh}}
+/* fixed aspect ratios reserve space before images load (no layout shift while scrolling) */
 .ig{display:grid;gap:4px;margin-top:6px;grid-template-columns:1fr 1fr}.ig.n1{grid-template-columns:1fr}
-.ig img{width:100%;max-height:280px;object-fit:cover;margin:0;cursor:pointer}.ig.n1 img{max-height:420px;object-fit:contain;background:#f0f0f0}
+.ig img{width:100%;aspect-ratio:4/3;max-height:280px;object-fit:cover;margin:0;cursor:pointer;background:#f0f0f0}
+.ig.n1 img{aspect-ratio:16/10;max-height:420px;object-fit:contain}
+.card.full .ig img{aspect-ratio:auto;max-height:520px}
 button.g.on{color:var(--ac)}.cm .cm{margin-left:4px}
 .lb{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}.lb img{max-width:94vw;max-height:94vh}
